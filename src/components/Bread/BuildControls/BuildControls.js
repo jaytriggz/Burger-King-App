@@ -1,33 +1,27 @@
 import React from "react";
-import classes from "./BuildControls.module.css"
+import { INGREDIENTS, MAX_PER_INGREDIENT, MAX_TOTAL_LAYERS, formatPrice } from "../../../data/burger";
 import BuildControl from "./BuildControl/BuildControl";
+import classes from "./BuildControls.module.css";
 
-const Control = [
-    {Label: "cheese", type: "cheese"},
-    {Label: "salad", type: "salad"},
-    {Label: "meat", type: "meat"},
-    {Label: "bacon", type: "bacon"},
-]
-const BuildControls = (props) => {
-    return(
-        <div className={classes.BuildControls}>
-           <h1>PRICE: {props.price}</h1>
-            {
-                Control.map((ctrl)=>{
-                    return(
-                        <BuildControl 
-                        key={ctrl.Label} 
-                        label={ctrl.Label} 
-                        disabled = {props.disabled[ctrl.type]}
-                        added = {()=>props.ingredientAdded(ctrl.type)}
-                        delete = {()=>props.ingredientDelete(ctrl.type)}>
-                        </BuildControl>
-                    )
-                })
-            }
-        </div>
-    )
+function BuildControls({ ingredients, onAdd, onRemove, totalCount }) {
+  return (
+    <div className={classes.list}>
+      {INGREDIENTS.map(({ description, label, priceCents, symbol, type }) => (
+        <BuildControl
+          count={ingredients[type]}
+          description={description}
+          key={type}
+          label={label}
+          max={MAX_PER_INGREDIENT}
+          addDisabled={totalCount >= MAX_TOTAL_LAYERS}
+          onAdd={() => onAdd(type)}
+          onRemove={() => onRemove(type)}
+          price={formatPrice(priceCents)}
+          symbol={symbol}
+        />
+      ))}
+    </div>
+  );
 }
-
 
 export default BuildControls;

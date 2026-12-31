@@ -1,12 +1,5 @@
-.Bread{
-    width: 50%;
-    margin:auto;
-    height: 300px;
-    overflow: scroll;
-    text-align: center;
-    font-weight: bold;
-    font-size: 1.2rem;
-}
-
-
-
+.stage { align-items: center; display: flex; flex: 1; flex-direction: column; justify-content: center; min-height: 430px; padding: 32px 0; }
+.burger { align-items: center; display: flex; flex-direction: column; justify-content: center; max-height: 420px; width: min(100%, 410px); z-index: 1; }
+.emptyLayer { align-items: center; background: #fff8ed; border: 1px dashed #bf9778; border-radius: 100px; color: #986e53; display: flex; font-size: 12px; font-weight: 700; height: 38px; justify-content: center; margin: 4px 0; width: 75%; }
+.shadow { background: #976b46; border-radius: 50%; filter: blur(13px); height: 12px; opacity: .2; width: min(70%, 320px); }
+@media (max-width: 700px) { .stage { min-height: 390px; padding: 24px 0; } .burger { max-height: 420px; } }

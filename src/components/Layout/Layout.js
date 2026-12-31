@@ -1,16 +1,27 @@
 import React from "react";
-import Auxilliary from '../../hoc/Auxilliary'
-import classes from '../Layout/Layout.module.css'
-import {GiHamburgerMenu} from 'react-icons/gi'
+import classes from "./Layout.module.css";
 
-const layout = (props) =>{
-    return(
-        <Auxilliary>
-            <div className={classes.tsb}>toolbar, side-drawer, backdrop <GiHamburgerMenu/></div>
-            <main className={classes.Content}>
-                {props.children}
-            </main>
-        </Auxilliary>
-    )
+function Layout({ children }) {
+  return (
+    <div className={classes.page}>
+      <header className={classes.header}>
+        <a aria-label="Burger Builder home" className={classes.brand} href="#top">
+          <span className={classes.brandMark}>B<span>·</span></span>
+          <span>BURGER <strong>BUILDER</strong></span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#builder">Build a burger</a>
+          <a href="#how-it-works">How it works</a>
+        </nav>
+        <a className={classes.headerCta} href="#builder">Let’s build <span aria-hidden="true">↗</span></a>
+      </header>
+      <main className={classes.content} id="top">{children}</main>
+      <footer className={classes.footer}>
+        <span>Burger Builder · A playful React portfolio project</span>
+        <span>Designed to be delicious. Built to be explored.</span>
+      </footer>
+    </div>
+  );
 }
-export default layout
+
+export default Layout;

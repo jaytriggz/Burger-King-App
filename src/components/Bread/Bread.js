@@ -1,30 +1,30 @@
 import React from "react";
-import classes from '../../components/Bread/Bread.module.css';
+import { INGREDIENTS, ingredientCount } from "../../data/burger";
 import BurgerIngredient from "./BurgerIngredient/BurgerIngredient";
+import classes from "./Bread.module.css";
 
-const Bread =(props) =>{
-    let newIngredients = Object.keys(props.ingredients).map((igKey) =>{
-        return [...Array(props.ingredients[igKey])].map((_,i)=>{
-            return <BurgerIngredient key={igKey + i} type={igKey}></BurgerIngredient>
-        })
-    }).reduce((arr,el)=> {
-        return arr.concat(el)
-    },[])
-    if (newIngredients.length === 0) {
-        newIngredients = <h1>PLEASE START ADDING INGREDIENTS</h1>
-    }
-    return(
-        <div className={classes.Bread}>
-            
-            <BurgerIngredient type = 'bread-top'></BurgerIngredient>
-            {newIngredients}
-            <BurgerIngredient type = 'bread-bottom'></BurgerIngredient>
-        </div>
-    )
+function Bread({ ingredients }) {
+  const layers = INGREDIENTS.flatMap(({ type }) =>
+    Array.from({ length: ingredients[type] }, (_, index) => (
+      <BurgerIngredient key={`${type}-${index}`} type={type} />
+    ))
+  );
+  const count = ingredientCount(ingredients);
+
+  return (
+    <div className={classes.stage}>
+      <div
+        aria-label={count === 0 ? "Plain burger bun" : `Burger with ${count} ingredient ${count === 1 ? "layer" : "layers"}`}
+        className={classes.burger}
+        role="img"
+      >
+        <BurgerIngredient type="bread-top" />
+        {layers.length > 0 ? layers : <div className={classes.emptyLayer}>Your first layer goes here</div>}
+        <BurgerIngredient type="bread-bottom" />
+      </div>
+      <div aria-hidden="true" className={classes.shadow} />
+    </div>
+  );
 }
-    
-
-
-
 
 export default Bread;

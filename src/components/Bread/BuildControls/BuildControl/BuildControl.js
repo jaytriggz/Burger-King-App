@@ -1,18 +1,21 @@
 import React from "react";
-import classes from "../BuildControl/BuildControl.module.css"
+import classes from "./BuildControl.module.css";
 
-
-const BuildControl = (props) =>{
-    return(
-        
-        <div className={classes.BuildControl}>
-            <div className={classes.Label}>{props.label}</div>
-            <button className={classes.More} onClick = {props.added}>Add</button>
-            <button className={classes.Less} onClick = {props.delete} disabled = {props.disabled}>Delete</button>
-        </div>
-        
-    )
+function BuildControl({ addDisabled, count, description, label, max, onAdd, onRemove, price, symbol }) {
+  return (
+    <div className={classes.row}>
+      <div aria-hidden="true" className={classes.icon}>{symbol}</div>
+      <div className={classes.details}>
+        <strong>{label}</strong>
+        <span>{description} · +{price}</span>
+      </div>
+      <div className={classes.stepper}>
+        <button aria-label={`Remove ${label}`} disabled={count === 0} onClick={onRemove} type="button">−</button>
+        <output aria-label={`${label} count`}>{count}</output>
+        <button aria-label={`Add ${label}`} disabled={addDisabled || count === max} onClick={onAdd} type="button">+</button>
+      </div>
+    </div>
+  );
 }
-
 
 export default BuildControl;
