@@ -9,6 +9,7 @@ function BuildControl({ addDisabled, count, description, label, max, onAdd, onRe
         <strong>{label}</strong>
         <span>{description} · +{price}</span>
       </div>
+      {/* FEATURE: Limit buttons. Disable removal at zero and addition at the cap. */}
       <div className={classes.stepper}>
         <button aria-label={`Remove ${label}`} disabled={count === 0} onClick={onRemove} type="button">−</button>
         <output aria-label={`${label} count`}>{count}</output>

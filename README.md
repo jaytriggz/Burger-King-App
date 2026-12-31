@@ -24,6 +24,8 @@ Open [http://localhost:3000](http://localhost:3000). To run the tests use `npm t
 
 ## Code guide
 
+Search for `FEATURE:` in VS Code to jump directly to the sections for design, preview, limits, pricing, reset and review.
+
 - `src/data/burger.js` defines the ingredient catalog, limits and price calculation.
 - `src/containers/BurgerBuilder/Burger.js` owns the recipe state and review dialog.
 - `src/components/Bread/` renders the burger and ingredient controls.

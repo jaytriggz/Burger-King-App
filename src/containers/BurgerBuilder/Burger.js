@@ -14,6 +14,7 @@ import {
 const emptyBurger = () =>
   Object.fromEntries(INGREDIENTS.map(({ type }) => [type, 0]));
 
+// FEATURE: Recipe review. The dialog lists selected layers and their estimated total.
 function OrderPreview({ ingredients, total, onClose }) {
   const closeButton = useRef(null);
   const chosenIngredients = INGREDIENTS.filter(
@@ -81,8 +82,10 @@ function Burger() {
   const [ingredients, setIngredients] = useState(emptyBurger);
   const [showOrder, setShowOrder] = useState(false);
   const count = ingredientCount(ingredients);
+  // FEATURE: Live price. Derive it from the recipe instead of storing a second value.
   const total = calculatePrice(ingredients);
 
+  // FEATURE: Ingredient limits. Stop at ten layers and clamp each type to five.
   const changeIngredient = (type, amount) => {
     setIngredients((current) => {
       if (amount > 0 && ingredientCount(current) >= MAX_TOTAL_LAYERS) return current;
@@ -93,6 +96,7 @@ function Burger() {
     });
   };
 
+  // FEATURE: Start over. Clear the recipe and dismiss the review dialog.
   const resetBurger = () => {
     setIngredients(emptyBurger());
     setShowOrder(false);

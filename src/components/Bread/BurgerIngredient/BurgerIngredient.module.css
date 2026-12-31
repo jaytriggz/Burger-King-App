@@ -1,3 +1,4 @@
+/* FEATURE: Burger artwork. Each bun and ingredient is drawn with CSS. */
 .BreadTop, .BreadBottom, .Meat, .Cheese, .Salad, .Bacon { flex-shrink: 0; position: relative; }
 .BreadTop { background: linear-gradient(145deg, #f7b758, #de7b34 85%); border-radius: 50% 50% 16px 16px / 90% 90% 16px 16px; box-shadow: inset -15px -9px #c86d2e, 0 5px 8px rgba(120, 58, 25, .12); height: 103px; width: 85%; z-index: 5; }
 .Seeds, .Seeds::before, .Seeds::after { background: #fff6df; border-radius: 50%; box-shadow: 72px -14px 0 #fff6df, 133px 15px 0 #fff6df, 190px -8px 0 #fff6df; height: 5px; position: absolute; transform: rotate(-25deg); width: 18px; }

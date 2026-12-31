@@ -4,6 +4,7 @@ import BurgerIngredient from "./BurgerIngredient/BurgerIngredient";
 import classes from "./Bread.module.css";
 
 function Bread({ ingredients }) {
+  // FEATURE: Live burger preview. One visual layer is rendered per selected item.
   const layers = INGREDIENTS.flatMap(({ type }) =>
     Array.from({ length: ingredients[type] }, (_, index) => (
       <BurgerIngredient key={`${type}-${index}`} type={type} />

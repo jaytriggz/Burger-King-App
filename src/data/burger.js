@@ -1,3 +1,4 @@
+// FEATURE: Limits. Keep the per-ingredient and overall caps in one place.
 export const BASE_PRICE_CENTS = 650;
 export const MAX_PER_INGREDIENT = 5;
 export const MAX_TOTAL_LAYERS = 10;
@@ -13,6 +14,7 @@ export function ingredientCount(ingredients) {
   return INGREDIENTS.reduce((sum, { type }) => sum + ingredients[type], 0);
 }
 
+// FEATURE: Pricing formula. Sum each selected layer onto the base bun price.
 export function calculatePrice(ingredients) {
   return INGREDIENTS.reduce(
     (total, { priceCents, type }) => total + ingredients[type] * priceCents,
