@@ -42,3 +42,24 @@ test("respects ingredient limits and clears the recipe", () => {
   expect(screen.getByRole("button", { name: "Remove Patty" })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Review my build" })).toBeDisabled();
 });
+
+test("keeps keyboard focus in the recipe review and returns it to the opener", () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Add Cheese" }));
+
+  const review = screen.getByRole("button", { name: "Review my build" });
+  review.focus();
+  fireEvent.click(review);
+
+  const close = screen.getByRole("button", { name: "Close build summary" });
+  const keepBuilding = screen.getByRole("button", { name: "Keep building" });
+  expect(close).toHaveFocus();
+
+  fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
+  expect(keepBuilding).toHaveFocus();
+  fireEvent.keyDown(window, { key: "Tab" });
+  expect(close).toHaveFocus();
+
+  fireEvent.keyDown(window, { key: "Escape" });
+  expect(review).toHaveFocus();
+});

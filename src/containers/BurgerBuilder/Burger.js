@@ -17,19 +17,33 @@ const emptyBurger = () =>
 // FEATURE: Recipe review. The dialog lists selected layers and their estimated total.
 function OrderPreview({ ingredients, total, onClose }) {
   const closeButton = useRef(null);
+  const keepBuildingButton = useRef(null);
   const chosenIngredients = INGREDIENTS.filter(
     ({ type }) => ingredients[type] > 0
   );
 
   useEffect(() => {
+    const previouslyFocused = document.activeElement;
     closeButton.current?.focus();
 
-    const closeOnEscape = (event) => {
+    const handleDialogKey = (event) => {
       if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+
+      if (event.shiftKey && document.activeElement === closeButton.current) {
+        event.preventDefault();
+        keepBuildingButton.current?.focus();
+      } else if (!event.shiftKey && document.activeElement === keepBuildingButton.current) {
+        event.preventDefault();
+        closeButton.current?.focus();
+      }
     };
 
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("keydown", handleDialogKey);
+    return () => {
+      window.removeEventListener("keydown", handleDialogKey);
+      previouslyFocused?.focus();
+    };
   }, [onClose]);
 
   return (
@@ -70,7 +84,7 @@ function OrderPreview({ ingredients, total, onClose }) {
         <p className="demo-note">
           This is a portfolio demo. No order or payment is submitted.
         </p>
-        <button className="primary-button full-width" onClick={onClose} type="button">
+        <button className="primary-button full-width" onClick={onClose} ref={keepBuildingButton} type="button">
           Keep building
         </button>
       </section>
